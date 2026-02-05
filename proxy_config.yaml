@@ -1,0 +1,23 @@
+model_list:
+  - model_name: gpt-4o
+    litellm_params:
+      model: gpt-4o
+      api_key: os.environ/OPENAI_API_KEY
+  
+  - model_name: claude-sonnet-4
+    litellm_params:
+      model: claude-sonnet-4-20250514
+      api_key: os.environ/ANTHROPIC_API_KEY
+  
+  - model_name: gemini-2.5-flash
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+
+router_settings:
+  num_retries: 3
+  timeout: 30
+  fallbacks: [{"gpt-4o": ["claude-sonnet-4"]}, {"claude-sonnet-4": ["gpt-4o"]}]
+
+general_settings:
+  master_key: sk-demo-1234
